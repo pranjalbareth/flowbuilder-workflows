@@ -1,0 +1,43 @@
+name: flowbuilder
+
+on:
+  workflow_dispatch:
+    inputs:
+      repoFullName:
+        description: 'org/repo to operate on'
+        required: true
+      ref:
+        description: 'git ref (branch or sha)'
+        required: true
+      pipelineGraph:
+        description: 'serialized graph JSON'
+        required: true
+      runId:
+        description: 'FlowBuilder run id'
+        required: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repoFullName }}
+          ref: ${{ inputs.ref }}
+
+      - name: Show pipeline inputs
+        run: |
+          echo "Graph: ${{ inputs.pipelineGraph }}" | head -c 1024
+
+      - name: Build step
+        run: |
+          echo "Running build..."
+
+      - name: Test step
+        run: |
+          echo "Running tests..."
+
+      - name: Deploy step
+        run: |
+          echo "Deploying..."
